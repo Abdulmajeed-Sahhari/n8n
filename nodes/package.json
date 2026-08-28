@@ -1,0 +1,7 @@
+{
+  "name": "installed-nodes",
+  "private": true,
+  "dependencies": {
+    "@bufferapp/n8n-nodes-buffer": "3.8.1"
+  }
+}

@@ -1,0 +1,34 @@
+import os
+import random
+import requests
+
+# قائمة الأذكار الثابتة الموثوقة
+AZKAR_LIST = [
+    "كلمتان خفيفتان على اللسان، ثقيلتان في الميزان:\nسُبحان الله وبحمده.. سُبحان الله العظيم 🌿\n\n#أذكار #تسبيح",
+    "من لزم الاستغفار جعل الله له من كل همٍّ فرجاً، ومن كل ضيقٍ مخرجاً..\nأستغفر الله العظيم وأتوب إليه 🤍\n\n#استغفار #أذكار",
+    "اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً.\nصباح التيسير والخير 🌿\n\n#دعاء #أذكار",
+    "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين 🤍\n\n#أذكار #دعاء",
+    "لا حول ولا قوة إلا بالله.. كنز من كنوز الجنة 🌿\n\n#أذكار #تسبيح",
+    "اللهم صلِّ وسلم وبارك على نبينا وحبيبنا محمد 🤍\n\n#الصلاة_على_النبي",
+    "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت 🌿\n\n#سيد_الاستغفار #أذكار"
+]
+
+def post_to_buffer():
+    token = os.getenv("BUFFER_ACCESS_TOKEN")
+    profile_id = os.getenv("BUFFER_PROFILE_ID")
+    text = random.choice(AZKAR_LIST)
+
+    url = "https://api.bufferapp.com/1/updates/create.json"
+    payload = {
+        "access_token": token,
+        "profile_ids[]": profile_id,
+        "text": text,
+        "now": True
+    }
+
+    response = requests.post(url, data=payload)
+    print("Status Code:", response.status_code)
+    print("Response:", response.text)
+
+if __name__ == "__main__":
+    post_to_buffer()

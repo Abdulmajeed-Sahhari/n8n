@@ -2,7 +2,6 @@ import os
 import random
 import requests
 
-# قائمة الأذكار الثابتة الموثوقة
 AZKAR_LIST = [
     "كلمتان خفيفتان على اللسان، ثقيلتان في الميزان:\nسُبحان الله وبحمده.. سُبحان الله العظيم 🌿\n\n#أذكار #تسبيح",
     "من لزم الاستغفار جعل الله له من كل همٍّ فرجاً، ومن كل ضيقٍ مخرجاً..\nأستغفر الله العظيم وأتوب إليه 🤍\n\n#استغفار #أذكار",
@@ -15,18 +14,44 @@ AZKAR_LIST = [
 
 def post_to_buffer():
     token = os.getenv("BUFFER_ACCESS_TOKEN")
-    profile_id = os.getenv("BUFFER_PROFILE_ID")
+    channel_id = os.getenv("BUFFER_PROFILE_ID")
     text = random.choice(AZKAR_LIST)
 
-    url = f"https://api.bufferapp.com/1/updates/create.json"
-    payload = {
-        "access_token": token,
-        "profile_ids[]": profile_id,
-        "text": text,
-        "now": "true"
+    mutation = """
+    mutation CreatePost($input: CreatePostInput!) {
+      createPost(input: $input) {
+        ... on PostActionSuccess {
+          post {
+            id
+            status
+          }
+        }
+        ... on MutationError {
+          message
+        }
+      }
+    }
+    """
+
+    variables = {
+        "input": {
+            "channelId": channel_id,
+            "text": text,
+            "mode": "shareNow"
+        }
     }
 
-    response = requests.post(url, data=payload)
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json"
+    }
+
+    response = requests.post(
+        "https://api.buffer.com",
+        headers=headers,
+        json={"query": mutation, "variables": variables}
+    )
+
     print("Status Code:", response.status_code)
     print("Response:", response.text)
 

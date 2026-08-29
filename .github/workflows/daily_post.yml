@@ -2,12 +2,16 @@ name: Daily Azkar Post
 
 on:
   schedule:
+    # 04:00 بتوقيت UTC تعادل 07:00 صباحاً بتوقيت مكة المكرمة (+3)
     - cron: '0 4 * * *'
-  workflow_dispatch:
+  workflow_dispatch: # يتيح لك تجربة التشغيل يدوياً بضغطة زر
 
 jobs:
   tweet:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./my-azkar-bot
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4

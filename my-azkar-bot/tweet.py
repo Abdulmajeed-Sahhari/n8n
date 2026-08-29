@@ -21,20 +21,22 @@ def post_to_buffer():
     text = random.choice(AZKAR_LIST)
 
     query = """
-    mutation CreatePost($profileId: String!, $text: String!) {
+    mutation CreatePost($channelId: ChannelId!, $text: String!) {
       createPost(input: {
-        profileId: $profileId
-        content: {
-          text: $text
-        }
-        status: PUBLISHED
+        channelId: $channelId
+        text: $text
+        mode: now
+        schedulingType: direct
       }) {
-        post {
-          id
-          status
-          content {
-            text
+        ... on PostActionSuccess {
+          post {
+            id
+            status
           }
+        }
+        ... on PostActionError {
+          type
+          message
         }
       }
     }
@@ -48,7 +50,7 @@ def post_to_buffer():
     payload = {
         "query": query,
         "variables": {
-            "profileId": profile_id,
+            "channelId": profile_id,
             "text": text
         }
     }

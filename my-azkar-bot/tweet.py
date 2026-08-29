@@ -13,49 +13,20 @@ AZKAR_LIST = [
     "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت 🌿\n\n#سيد_الاستغفار #أذكار"
 ]
 
-BUFFER_GRAPHQL_URL = "https://api.buffer.com/graphql"
-
 def post_to_buffer():
     token = os.getenv("BUFFER_ACCESS_TOKEN")
     profile_id = os.getenv("BUFFER_PROFILE_ID")
     text = random.choice(AZKAR_LIST)
 
-    query = """
-    mutation CreatePost($channelId: ChannelId!, $text: String!) {
-      createPost(input: {
-        channelId: $channelId
-        text: $text
-        mode: NOW
-        schedulingType: DIRECT
-      }) {
-        ... on PostActionSuccess {
-          post {
-            id
-            status
-          }
-        }
-        ... on MutationError {
-          type
-          message
-        }
-      }
-    }
-    """
-
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "Content-Type": "application/json"
-    }
-
+    url = f"https://api.bufferapp.com/1/updates/create.json"
     payload = {
-        "query": query,
-        "variables": {
-            "channelId": profile_id,
-            "text": text
-        }
+        "access_token": token,
+        "profile_ids[]": profile_id,
+        "text": text,
+        "now": "true"
     }
 
-    response = requests.post(BUFFER_GRAPHQL_URL, json=payload, headers=headers)
+    response = requests.post(url, data=payload)
     print("Status Code:", response.status_code)
     print("Response:", response.text)
 

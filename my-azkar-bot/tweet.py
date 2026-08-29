@@ -37,7 +37,8 @@ def post_to_buffer():
         "input": {
             "channelId": channel_id,
             "text": text,
-            "schedulingType": "share_now"
+            "mode": "shareNow",
+            "schedulingType": "automatic"
         }
     }
 

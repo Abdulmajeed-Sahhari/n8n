@@ -9,6 +9,9 @@ on:
 jobs:
   tweet:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./my-azkar-bot
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4

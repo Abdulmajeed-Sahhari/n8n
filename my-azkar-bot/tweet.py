@@ -13,7 +13,7 @@ AZKAR_LIST = [
     "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت 🌿\n\n#سيد_الاستغفار #أذكار"
 ]
 
-BUFFER_GRAPHQL_URL = "https://graph.buffer.com"
+BUFFER_GRAPHQL_URL = "https://api.buffer.com/graphql"
 
 def post_to_buffer():
     token = os.getenv("BUFFER_ACCESS_TOKEN")

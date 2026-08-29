@@ -25,8 +25,8 @@ def post_to_buffer():
       createPost(input: {
         channelId: $channelId
         text: $text
-        mode: now
-        schedulingType: direct
+        mode: NOW
+        schedulingType: DIRECT
       }) {
         ... on PostActionSuccess {
           post {
@@ -34,7 +34,7 @@ def post_to_buffer():
             status
           }
         }
-        ... on PostActionError {
+        ... on MutationError {
           type
           message
         }
